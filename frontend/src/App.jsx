@@ -1,21 +1,27 @@
-import { useEffect, useState } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { DashboardLayout } from "./components/layout/DashboardLayout";
+import Dashboard from "./pages/Dashboard";
+import Analytics from "./pages/Analytics";
+import Upload from "./pages/Upload";
+import Monitoring from "./pages/Monitoring";
+import Heatmap from "./pages/Heatmap";
+import AnomalyDetection from "./pages/AnomalyDetection";
 
 function App() {
-  const [data, setData] = useState({});
-
-  useEffect(() => {
-    fetch("http://127.0.0.1:5000/api/status")
-      .then((res) => res.json())
-      .then((result) => setData(result));
-  }, []);
-
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>AI Crowd Density Dashboard</h1>
-      <p>👥 Crowd Count: {data.crowd_count}</p>
-      <p>📊 Density: {data.density}</p>
-      <p>⚠ Status: {data.status}</p>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<DashboardLayout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="analytics" element={<Analytics />} />
+          <Route path="upload" element={<Upload />} />
+          <Route path="monitoring" element={<Monitoring />} />
+          <Route path="heatmap" element={<Heatmap />} />
+          <Route path="anomaly" element={<AnomalyDetection />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
